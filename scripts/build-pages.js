@@ -96,7 +96,7 @@ function index(s) {
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="capodanno.css?v=5">
   <script src="config.js" defer></script>
-  <script src="app.js?v=14" defer></script>
+  <script src="app.js?v=15" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#countdown">${s.skip}</a>
@@ -133,7 +133,7 @@ function index(s) {
 <div class="cenone-text"><h2 id="cenone-title">${s.cenH2}</h2><p class="lead">${s.cenLead}</p><p class="note">${s.cenNote}</p><div class="actions"><button class="primary" data-action="biglietti">${s.cenCta}</button><button data-action="info">${s.info}</button></div></div>
 <figure class="cenone-cover"><div class="cover-frame"><img src="assets/cenone/cover.jpg" width="960" height="1200" alt="${s.cenCoverAlt}" loading="lazy" decoding="async"></div><span class="sticker cover-sticker">${s.cenHours}</span></figure>
 </div>
-<div class="menu-head"><h3 class="menu-title">${s.menuLabel}</h3><div class="menu-nav"><span class="menu-count" aria-hidden="true"><b>01</b> / 0${s.dishes.length}</span><button class="menu-prev" type="button" aria-label="${s.prev}" disabled>←</button><button class="menu-next" type="button" aria-label="${s.next}">→</button></div></div>
+<div class="menu-head"><h3 class="menu-title">${s.menuLabel}</h3><div class="menu-nav"><button class="menu-prev" type="button" aria-label="${s.prev}" disabled>←</button><button class="menu-next" type="button" aria-label="${s.next}">→</button></div></div>
 <div class="menu-track" tabindex="0" role="region" aria-label="${s.menuLabel}">
 ${s.dishes.map(dish).join('\n')}
 </div>

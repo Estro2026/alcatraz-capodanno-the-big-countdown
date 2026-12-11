@@ -122,11 +122,9 @@ if (location.hash === '#festa') setTimeout(confetti, 600);
 // Carosello del menu: frecce, contatore, trascinamento con il mouse (lo swipe touch è nativo).
 const track = document.querySelector('.menu-track');
 if (track) {
-  const cards = [...track.children], prev = document.querySelector('.menu-prev'), next = document.querySelector('.menu-next'), count = document.querySelector('.menu-count b');
+  const cards = [...track.children], prev = document.querySelector('.menu-prev'), next = document.querySelector('.menu-next');
   const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
   const sync = () => {
-    const i = Math.round(track.scrollLeft / step());
-    count.textContent = String(Math.min(i + 1, cards.length)).padStart(2, '0');
     prev.disabled = track.scrollLeft < 4;
     next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
   };
