@@ -13,57 +13,69 @@ function setTubes(id, value) {
   if (!first && !reduceMotion) el.animate([{transform: 'translateY(-7px)', opacity: .35}, {transform: 'none', opacity: 1}], {duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)'});
 }
 
+const EN = document.documentElement.lang === 'en';
+const LOCALE = EN ? 'en-GB' : 'it-IT';
 const cities = [
-  {name: 'Milano', zone: 'Europe/Rome', offset: 1},
+  {name: EN ? 'Milan' : 'Milano', zone: 'Europe/Rome', offset: 1},
   {name: 'Tokyo', zone: 'Asia/Tokyo', offset: 9},
   {name: 'Mexico City', zone: 'America/Mexico_City', offset: -6},
   {name: 'New York', zone: 'America/New_York', offset: -5},
   {name: 'Rio de Janeiro', zone: 'America/Sao_Paulo', offset: -3}
 ];
+// Tappe musicali (ora italiana). One World usa il countdown di Milano.
+const stops = [
+  ['00:00', EN ? 'MILAN' : 'MILANO', 'GOLD EXPLOSION', 'Midnight Celebration / Party Anthems', 0],
+  ['01:00', 'TOKYO', 'NEON NIGHTS', 'Pop Hits / White Girl Music', 1],
+  ['02:00', 'MEXICO CITY', 'LATIN TAKEOVER', 'Reggaeton / Dembow / Latin Hits', 2],
+  ['03:00', 'NEW YORK', 'URBAN EMPIRE', 'Hip Hop / Trap / Urban Hits', 3],
+  ['04:00', 'RIO DE JANEIRO', 'CARNIVAL EXPLOSION', 'Brazilian Funk / Latin Party Hits', 4],
+  ['05:00', 'ONE WORLD', 'THE LAST DANCE', 'Greatest Hits / Sing Along', 0]
+];
 let selected = 0, celebrated = false;
 
 function update(now = new Date()) {
-  const c = cities[selected], target = Date.UTC(2027, 0, 1) - c.offset * 3600000, diff = Math.max(0, Math.floor((target - now.getTime()) / 1000));
+  const st = stops[selected], c = cities[st[4]], target = Date.UTC(2027, 0, 1) - c.offset * 3600000, diff = Math.max(0, Math.floor((target - now.getTime()) / 1000));
   setTubes('days', Math.floor(diff / 86400));
   setTubes('hours', Math.floor(diff / 3600) % 24);
   setTubes('minutes', Math.floor(diff / 60) % 60);
   setTubes('seconds', diff % 60);
-  $('cityName').textContent = c.name.toUpperCase();
-  $('zone').textContent = c.zone + ' / UTC' + (c.offset >= 0 ? '+' : '') + c.offset;
-  $('localTime').textContent = 'ORA LOCALE ' + new Intl.DateTimeFormat('it-IT', {timeZone: c.zone, hour: '2-digit', minute: '2-digit', second: '2-digit'}).format(now);
-  if (diff === 0 && !celebrated && selected === 0) { celebrated = true; confetti(); }
-  $('midnight').textContent = diff > 0 ? 'Countdown alla mezzanotte del 1 gennaio 2027 a ' + c.name + '.' : 'Buon 2027, ' + c.name + '!';
+  const oneWorld = selected === 5;
+  $('cityName').textContent = oneWorld ? 'ONE WORLD' : c.name.toUpperCase();
+  $('zone').textContent = oneWorld ? (EN ? 'Milan countdown' : 'Countdown di Milano') : c.zone + ' / UTC' + (c.offset >= 0 ? '+' : '') + c.offset;
+  $('localTime').textContent = (EN ? 'LOCAL TIME ' : 'ORA LOCALE ') + new Intl.DateTimeFormat(LOCALE, {timeZone: c.zone, hour: '2-digit', minute: '2-digit', second: '2-digit'}).format(now);
+  if (diff === 0 && !celebrated && st[4] === 0) { celebrated = true; confetti(); }
+  $('midnight').textContent = diff > 0
+    ? (EN ? 'Countdown to midnight on 1 January 2027 in ' : 'Countdown alla mezzanotte del 1 gennaio 2027 a ') + c.name + '.'
+    : (EN ? 'Happy 2027, ' : 'Buon 2027, ') + c.name + '!';
 }
 
-// Countdown e tappe musicali sono collegati: scegliere una città evidenzia la sua tappa e viceversa.
-const rows = [['00:00', 'MILANO', 'GOLD EXPLOSION', 'Midnight Celebration / Party Anthems'], ['01:00', 'TOKYO', 'NEON NIGHTS', 'Pop Hits / White Girl Music'], ['02:00', 'MEXICO CITY', 'LATIN TAKEOVER', 'Reggaeton / Dembow / Latin Hits'], ['03:00', 'NEW YORK', 'URBAN EMPIRE', 'Hip Hop / Trap / Urban Hits'], ['04:00', 'RIO DE JANEIRO', 'CARNIVAL EXPLOSION', 'Brazilian Funk / Latin Party Hits'], ['05:00', 'ONE WORLD', 'THE LAST DANCE', 'Greatest Hits / Sing Along']];
-rows.forEach((r, i) => {
-  $('schedule').insertAdjacentHTML('beforeend', `<article class="schedule-row" data-city="${i}"${i < cities.length ? ' tabindex="0" role="button" aria-label="Mostra il countdown di ' + r[1] + '"' : ''}><time>${r[0]}</time><h3>${r[1]}</h3><div class="chapter-info"><span class="chapter">${r[2]}</span><p>${r[3]}</p></div><span class="signal-led" aria-hidden="true"></span></article>`);
-});
+// Un solo pannello: la tappa scelta aggiorna countdown, genere e orario.
 function select(i) {
   selected = i;
-  document.querySelectorAll('#cities button').forEach((el, j) => el.setAttribute('aria-pressed', i === j));
-  document.querySelectorAll('#schedule .schedule-row').forEach((el, j) => el.classList.toggle('active', i === j));
+  document.querySelectorAll('#stops button').forEach((el, j) => el.setAttribute('aria-pressed', i === j));
+  const st = stops[i];
+  $('chapter-time').textContent = st[0];
+  $('chapter-title').textContent = st[2];
+  $('chapter-music').textContent = st[3];
   update();
 }
-cities.forEach((city, i) => {
+stops.forEach((st, i) => {
   const b = document.createElement('button');
-  b.textContent = city.name.toUpperCase();
+  b.type = 'button';
+  b.className = 'stop';
+  b.innerHTML = `<time>${st[0]}</time><span class="stop-city">${st[1]}</span><span class="stop-genre">${st[2]}</span>`;
   b.setAttribute('aria-pressed', i === selected);
   b.onclick = () => select(i);
-  $('cities').append(b);
-});
-document.querySelectorAll('#schedule .schedule-row[data-city]').forEach(row => {
-  const i = +row.dataset.city;
-  if (i >= cities.length) return;
-  row.addEventListener('click', () => { select(i); $('countdown').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth'}); });
-  row.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); row.click(); } });
+  $('stops').append(b);
 });
 select(0);
 setInterval(() => update(), 1000);
 
 // CTA: biglietti → DICE; tavoli e info → finestra con i canali ufficiali.
-const messages = {
+const messages = EN ? {
+  tavoli: ['Your night, at your table.', 'Pick your table on DICE (after clicking “Buy” you will find the options) or write to us.', [['Tables and dinner on DICE ↗', DICE], ['Write to ' + MAIL, 'mailto:' + MAIL + '?subject=Table%2031%20December'], ['Call or WhatsApp: +39 380 753 2229', 'tel:+393807532229']]],
+  info: ['Let’s talk.', 'Dinner doors 19:30, nightclub doors 21:30. For information on tickets, tables and the night:', [['Write to ' + MAIL, 'mailto:' + MAIL], ['Office: +39 02 690 163 52', 'tel:+390269016352']]]
+} : {
   tavoli: ['La notte, al tuo tavolo.', 'Scegli il tavolo su DICE (dopo il click su «Compra» trovi le opzioni) oppure scrivici.', [['Tavoli e cena su DICE ↗', DICE], ['Scrivi a ' + MAIL, 'mailto:' + MAIL + '?subject=Tavolo%2031%20dicembre'], ['Chiama o scrivi su WhatsApp: 380 753 2229', 'tel:+393807532229']]],
   info: ['Parliamone.', 'Porte cena 19:30, porte discoteca 21:30. Per informazioni su biglietti, tavoli e serata:', [['Scrivi a ' + MAIL, 'mailto:' + MAIL], ['Segreteria: 02 690 163 52', 'tel:+390269016352']]]
 };
@@ -97,3 +109,18 @@ function confetti() {
   })();
 }
 if (location.hash === '#festa') setTimeout(confetti, 600);
+
+// Effetti: comparsa a cascata di orari e card, luce che segue il puntatore. Disattivati con prefers-reduced-motion.
+if (!reduceMotion) {
+  const targets = document.querySelectorAll('.door, .dish, .cenone-cover, .console');
+  if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
+    targets.forEach(el => io.observe(el));
+  }
+  document.querySelectorAll('.dish, .door').forEach(el => el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+}

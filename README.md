@@ -3,8 +3,9 @@
 Landing statica unica (HTML/CSS/JS, nessuna dipendenza, nessun backend, nessun cookie): countdown mondiale unificato, orari porte, cenone a buffet, info, footer societario e privacy policy.
 
 ## Struttura
-- `index.html` — pagina unica (hero, orari porte, console countdown, cenone, info, footer)
-- `privacy.html` — informativa privacy
+- `index.html` / `en.html` — pagina unica IT / EN (**generate**: non modificare a mano)
+- `privacy.html` / `privacy-en.html` — informativa privacy IT / EN (generate)
+- `scripts/build-pages.js` — unica sorgente dei testi IT+EN: modifica lì e lancia `node scripts/build-pages.js`
 - `config.js` — `ticketUrl` = link DICE tracciato delle adv (biglietti, tavoli e cena: DICE mostra le opzioni al click)
 - `app.js` — countdown per città, tappe musicali, reveal, coriandoli a mezzanotte (anteprima: `#festa`)
 - `styles.css` — CSS identico a quello della pagina live alcatrazmilano.it/the-big-count-down/ (non modificare)
