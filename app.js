@@ -73,7 +73,7 @@ setInterval(() => update(), 1000);
 
 // CTA: biglietti → DICE; tavoli e info → finestra con i canali ufficiali.
 // Riga contatti come nel footer: "Info e tavoli: 380 753 2229 · WhatsApp".
-const INFO_ROW = {label: EN ? 'Info and tables: ' : 'Info e tavoli: ', links: [['380 753 2229', 'tel:+393807532229'], ['WhatsApp', 'https://wa.me/393807532229']]};
+const INFO_ROW = {label: EN ? 'Info and tables: ' : 'Info e tavoli: ', links: [['380 753 2229', 'tel:+393807532229'], ['WhatsApp', 'https://api.whatsapp.com/send/?phone=393807532229&text&type=phone_number&app_absent=0']]};
 const link = ([label, href]) => Object.assign(document.createElement('a'), {textContent: label, href, target: href.startsWith('http') ? '_blank' : '', rel: 'noopener'});
 const messages = EN ? {
   tavoli: ['Your night, at your table.', 'Pick your table on DICE (after clicking “Buy” you will find the options) or write to us.', [['Tables and dinner on DICE ↗', DICE], ['Write to ' + MAIL, 'mailto:' + MAIL + '?subject=Table%2031%20December'], INFO_ROW]],

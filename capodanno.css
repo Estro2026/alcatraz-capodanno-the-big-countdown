@@ -29,16 +29,16 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .count-top .console-sub .music-green{color:var(--green)}
 .console{margin-top:30px;border:3px ridge #493a4d;border-radius:3px;background:radial-gradient(ellipse at 30% 0,#64087726,transparent 65%),#08080a;box-shadow:inset 0 0 28px #000,0 8px 24px #0009;overflow:hidden}
 #stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid #4e3b51}
-#stops .stop{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:16px 16px 14px;border:0;border-right:1px solid #2e2533;border-radius:0;background:transparent;box-shadow:none;text-align:left;transform:none}
+#stops .stop{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0;padding:20px 18px 18px;border:0;border-right:1px solid #2e2533;border-radius:0;background:transparent;box-shadow:none;text-align:left;transform:none}
 #stops .stop:last-child{border-right:0}
-#stops .stop time{font-family:NixieFilament,monospace;font-size:22px;line-height:1;color:#d974ff;text-shadow:0 0 2px #f8dcff,0 0 7px #d333ff}
-#stops .stop-city{font-family:Panel,sans-serif;font-size:16px;letter-spacing:.6px;color:#f1e3f7}
-#stops .stop-genre{font:9px monospace;letter-spacing:1px;color:#8f8596;text-transform:uppercase}
+#stops .stop time{font-family:NixieFilament,monospace;font-size:clamp(28px,2.6vw,38px);line-height:1;color:#d974ff;text-shadow:0 0 2px #f8dcff,0 0 7px #d333ff}
+#stops .stop-city{font-family:Panel,sans-serif;font-size:clamp(18px,1.7vw,24px);letter-spacing:.6px;color:#f1e3f7}
+#stops .stop-genre{font:11px monospace;letter-spacing:1px;color:#8f8596;text-transform:uppercase}
 #stops .stop:hover{background:#17121c;transform:none}
 #stops .stop[aria-pressed=true]{background:linear-gradient(#1d2a13,#0d0b10);box-shadow:inset 0 -3px 0 var(--green)}
 #stops .stop[aria-pressed=true] time{color:var(--green);text-shadow:0 0 2px #e6ffd0,0 0 8px #70ff20}
 #stops .stop[aria-pressed=true] .stop-genre{color:var(--green)}
-.console-body{display:grid;grid-template-columns:1.6fr 1fr;align-items:stretch}
+.console-body{display:grid;grid-template-columns:2.4fr 1fr;align-items:stretch}
 .cb-count,.cb-now{padding:26px 28px 24px}
 .cb-now{border-left:1px solid #4e3b51;display:flex;flex-direction:column;justify-content:center}
 .cb-label{margin:0 0 16px;font:11px monospace;letter-spacing:2px;text-transform:uppercase;color:#a7a2ac;text-shadow:none;animation:none}
@@ -47,11 +47,11 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .cb-count .digits{margin:0}
 .cb-meta{display:flex;justify-content:space-between;gap:12px;margin:14px 0 0;font:10px monospace;letter-spacing:1px;color:#8f8596;text-transform:uppercase;text-shadow:none;animation:none}
 .cb-meta #zone{color:var(--green)}
-.cb-now time{display:block;font-family:NixieFilament,monospace;font-size:clamp(44px,5vw,72px);line-height:1;color:#d974ff;text-shadow:0 0 2px #f8dcff,0 0 7px #d333ff,0 0 20px #af00ef99}
+.cb-now time{display:block;font-family:NixieFilament,monospace;font-size:clamp(44px,4.6vw,68px);line-height:1;color:#d974ff;text-shadow:0 0 2px #f8dcff,0 0 7px #d333ff,0 0 20px #af00ef99}
 .cb-now .chapter{display:block;margin-top:14px;font-family:Panel,sans-serif;font-size:clamp(22px,2.2vw,30px);letter-spacing:1px;color:#f1e3f7}
 .cb-now p:last-child{margin:6px 0 0;font:14px/1.5 Arial,Helvetica,sans-serif;color:#b7aebd;text-transform:none;text-shadow:none;letter-spacing:0;animation:none}
 .prog-fine{margin-top:18px}
-@media(min-width:961px){.cb-count .digits b .atomic-tube{width:clamp(30px,3vw,50px);height:auto;aspect-ratio:1/2.1}.cb-count .digits{gap:12px}}
+@media(min-width:961px){.cb-count .digits b .atomic-tube{width:clamp(40px,4.5vw,72px);height:auto;aspect-ratio:1/2.1}.cb-count .digits{gap:14px}.cb-count .digits>div>span{font-size:11px;letter-spacing:3px}}
 @media(max-width:960px){
  .count-top .console-sub{text-align:left;max-width:none}
  #stops{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -64,7 +64,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
  .cb-now .chapter{margin-top:0}
  .cb-count,.cb-now{padding:20px 14px}
 }
-@media(max-width:520px){#stops .stop-city{font-size:13px}#stops .stop time{font-size:18px}#stops .stop-genre{font-size:8px}}
+@media(max-width:960px){#stops .stop time{font-size:26px}#stops .stop-city{font-size:18px}}
+@media(max-width:520px){#stops .stop{padding:12px 10px}#stops .stop-city{font-size:15px}#stops .stop time{font-size:22px}#stops .stop-genre{font-size:9px}}
 
 /* ---------- Cenone: testata + carosello ---------- */
 .cenone{position:relative;padding-top:80px;padding-bottom:70px}

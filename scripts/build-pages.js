@@ -11,7 +11,7 @@ const T = {
     title: 'The Big Countdown | Capodanno Alcatraz Milano · 31 dicembre 2026',
     desc: 'Il 31 dicembre 2026 all’Alcatraz Milano: cenone a buffet (porte 19:30), discoteca (porte 21:30), sei tappe musicali e un nuovo sound ogni ora. Biglietti e tavoli su DICE.',
     ogDesc: 'Cenone dalle 19:30, discoteca dalle 21:30, sei tappe musicali in una notte. 31 dicembre 2026, Via Valtellina 25, Milano.',
-    locale: 'it_IT', nav: ['Countdown', 'Il cenone', 'La notte'], tickets: 'Biglietti ↗', langLabel: 'Lingua',
+    locale: 'it_IT', nav: ['Countdown e musica', 'Il cenone'], tickets: 'Biglietti ↗', langLabel: 'Lingua',
     heroAlt: 'Pannello metallico con valvole viola, orologi verdi e logo Alcatraz',
     buy: 'Acquista biglietto ↗', table: 'Prenota un tavolo ↗', info: 'Richiedi informazioni ↗',
     doorsLabel: 'ORARI DELLA SERATA', date: '31 DICEMBRE 2026', doorsOpen: 'Apertura porte', dinner: 'Cena', dinnerNote: 'Cenone a buffet', club: 'Discoteca', clubNote: 'Si apre la festa, tre piste',
@@ -43,7 +43,7 @@ const T = {
     title: 'The Big Countdown | New Year’s Eve at Alcatraz Milano · 31 December 2026',
     desc: 'New Year’s Eve 2026 at Alcatraz Milano: buffet dinner (doors 19:30), nightclub (doors 21:30), six musical stops and a new sound every hour. Tickets and tables on DICE.',
     ogDesc: 'Dinner from 19:30, nightclub from 21:30, six musical stops in one night. 31 December 2026, Via Valtellina 25, Milan.',
-    locale: 'en_GB', nav: ['Countdown', 'Dinner', 'The night'], tickets: 'Tickets ↗', langLabel: 'Language',
+    locale: 'en_GB', nav: ['Countdown & music', 'Dinner'], tickets: 'Tickets ↗', langLabel: 'Language',
     heroAlt: 'Metal panel with purple valves, green clocks and the Alcatraz logo',
     buy: 'Buy tickets ↗', table: 'Book a table ↗', info: 'Ask for info ↗',
     doorsLabel: 'THE NIGHT AT A GLANCE', date: '31 DECEMBER 2026', doorsOpen: 'Doors open', dinner: 'Dinner', dinnerNote: 'Buffet dinner', club: 'Nightclub', clubNote: 'The party starts, three floors',
@@ -94,13 +94,13 @@ function index(s) {
   <meta property="og:description" content="${s.ogDesc}">
   <meta property="og:locale" content="${s.locale}">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=3">
+  <link rel="stylesheet" href="capodanno.css?v=4">
   <script src="config.js" defer></script>
-  <script src="app.js?v=13" defer></script>
+  <script src="app.js?v=14" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#countdown">${s.skip}</a>
-<header><a class="brand" href="#">THE BIG COUNTDOWN<span>ALCATRAZ / MILANO</span></a><nav><a href="#countdown">${s.nav[0]}</a><a href="#cenone">${s.nav[1]}</a><a href="#orari">${s.nav[2]}</a><span class="lang-switch" role="group" aria-label="${s.langLabel}"><a href="index.html" lang="it" hreflang="it"${s.lang === 'it' ? ' aria-current="true"' : ''}>IT</a><a href="en.html" lang="en" hreflang="en"${s.lang === 'en' ? ' aria-current="true"' : ''}>EN</a></span><button class="small primary" data-action="biglietti">${s.tickets}</button></nav></header>
+<header><a class="brand" href="#">THE BIG COUNTDOWN<span>ALCATRAZ / MILANO</span></a><nav><a href="#countdown">${s.nav[0]}</a><a href="#cenone">${s.nav[1]}</a><span class="lang-switch" role="group" aria-label="${s.langLabel}"><a href="index.html" lang="it" hreflang="it"${s.lang === 'it' ? ' aria-current="true"' : ''}>IT</a><a href="en.html" lang="en" hreflang="en"${s.lang === 'en' ? ' aria-current="true"' : ''}>EN</a></span><button class="small primary" data-action="biglietti">${s.tickets}</button></nav></header>
 <main>
 <section class="hero"><div class="eyebrow"><span class="dot"></span> NEW YEAR’S EVE PARTY · 31.12.2026 · ALCATRAZ MILANO</div><h1 class="sr">The Big Countdown — ${s.lang === 'it' ? 'Capodanno' : 'New Year’s Eve'} Alcatraz Milano</h1><div class="machine"><img src="assets/1ed8f31d6a.png" alt="${s.heroAlt}"><div class="neon-light neon-title" aria-hidden="true"></div><div class="neon-light neon-date" aria-hidden="true"></div></div><div class="hero-bottom"><div class="actions"><button class="primary" data-action="biglietti">${s.buy}</button><button data-action="tavoli">${s.table}</button></div></div></section>
 
@@ -143,7 +143,7 @@ ${s.dishes.map(dish).join('\n')}
 </main>
 
 <footer class="site-footer"><div class="footer-grid">
-<div><p class="f-title">Alcatraz Milano</p><address>Via Valtellina 25, 20159 Milano (MI)<br>${s.fAddr}: <a href="tel:+393807532229">380 753 2229</a> · <a href="https://wa.me/393807532229" target="_blank" rel="noopener">WhatsApp</a><br>${s.fSec}: <a href="tel:+390269016352">02 690 163 52</a> · <a href="mailto:info@alcatrazmilano.it">info@alcatrazmilano.it</a><br>${s.fTables}: <a href="mailto:${MAIL}">${MAIL}</a></address></div>
+<div><p class="f-title">Alcatraz Milano</p><address>Via Valtellina 25, 20159 Milano (MI)<br>${s.fAddr}: <a href="tel:+393807532229">380 753 2229</a> · <a href="https://api.whatsapp.com/send/?phone=393807532229&amp;text&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">WhatsApp</a><br>${s.fSec}: <a href="tel:+390269016352">02 690 163 52</a> · <a href="mailto:info@alcatrazmilano.it">info@alcatrazmilano.it</a><br>${s.fTables}: <a href="mailto:${MAIL}">${MAIL}</a></address></div>
 <div><p class="f-title">${s.fSoc}</p>
 <!-- Dati ripresi dal footer ufficiale alcatrazmilano.it e dalla privacy policy ufficiale (iubenda 19546310).
      MANCANO e sono obbligatori (art. 2250 c.c.): sede legale se diversa, numero REA e Registro Imprese, capitale sociale (versato/sottoscritto), codice fiscale, eventuale socio unico / liquidazione. Da fornire a cura di Alcatraz. -->
@@ -194,7 +194,7 @@ function privacy(p) {
   <meta name="description" content="${p.desc}">
   <meta name="robots" content="index,follow">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=3">
+  <link rel="stylesheet" href="capodanno.css?v=4">
 </head>
 <body>
   <header><a class="brand" href="${p.home}">THE BIG COUNTDOWN<span>ALCATRAZ / MILANO</span></a><nav><a href="${p.home}">${p.back}</a></nav></header>
