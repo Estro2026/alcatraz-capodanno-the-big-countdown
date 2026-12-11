@@ -7,7 +7,8 @@ Landing statica unica (HTML/CSS/JS, nessuna dipendenza, nessun backend, nessun c
 - `privacy.html` — informativa privacy
 - `config.js` — `ticketUrl` = link DICE tracciato delle adv (biglietti, tavoli e cena: DICE mostra le opzioni al click)
 - `app.js` — countdown per città, tappe musicali, reveal, coriandoli a mezzanotte (anteprima: `#festa`)
-- `styles.css` + `refinements.css` (base originale) + `capodanno.css` (layer finale)
+- `styles.css` — CSS identico a quello della pagina live alcatrazmilano.it/the-big-count-down/ (non modificare)
+- `capodanno.css` — solo aggiunte: orari porte, cenone, footer legale, privacy
 - `assets/cenone/` — immagini concept del cenone, ottimizzate (originali in `Attachments/`, fuori repo)
 
 ## Anteprima

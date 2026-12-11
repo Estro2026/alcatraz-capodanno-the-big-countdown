@@ -6,7 +6,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'dist'
-PUBLIC = ['index.html', 'privacy.html', 'styles.css', 'refinements.css', 'capodanno.css', 'app.js', 'config.js']
+PUBLIC = ['index.html', 'privacy.html', 'styles.css', 'capodanno.css', 'app.js', 'config.js']
 
 def build():
     # Refuse a non-empty output: never ship stale or unintended files.
@@ -15,7 +15,7 @@ def build():
     for name in PUBLIC:
         if not (ROOT / name).is_file():
             raise SystemExit(f'Missing file: {name}')
-    for name in ['index.html', 'privacy.html', 'styles.css', 'refinements.css', 'capodanno.css']:
+    for name in ['index.html', 'privacy.html', 'styles.css', 'capodanno.css']:
         for asset in re.findall(r'assets/[^\s\"\'()<>]+', (ROOT / name).read_text()):
             if not (ROOT / unquote(asset)).is_file():
                 raise SystemExit(f'Missing asset in {name}: {asset}')
