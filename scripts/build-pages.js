@@ -17,7 +17,7 @@ const T = {
     doorsLabel: 'ORARI DELLA SERATA', date: '31 DICEMBRE 2026', doorsOpen: 'Apertura porte', dinner: 'Cena', dinnerNote: 'Cenone a buffet', club: 'Discoteca', clubNote: 'Si apre la festa, tre piste',
     photo1: 'Atmosfera di festa tra amici, flash e luci viola sul dancefloor', photo2: 'Dancefloor in controluce sotto una disco ball e fasci luminosi viola e verdi',
     cdH2: 'Il mondo cambia anno.<br><em>Noi cambiamo le regole.</em>', cdHint: 'Seleziona una tappa ↓<br>Scopri quanto manca alla mezzanotte.',
-    sub: 'Ogni ora.<br><span class="music-green">Un’altra musica,</span> un altro mondo.', stopsAria: 'Seleziona una tappa', timerAria: 'Tempo rimanente al Capodanno della città selezionata',
+    sub: 'Ogni ora.<br><span class="music-green">Un’altra musica,</span><br>un altro mondo.', midnightIn: 'Mezzanotte a', onFloor: 'In pista alle', onFloorNote: 'ora italiana', menuLabel: 'Il menu a buffet', prev: 'Portata precedente', next: 'Portata successiva', menuHint: 'Scorri il menu →', stopsAria: 'Seleziona una tappa', timerAria: 'Tempo rimanente al Capodanno della città selezionata',
     units: ['GIORNI', 'ORE', 'MINUTI', 'SECONDI'], progFine: 'Gli orari delle tappe sono italiani (Milano). Le tappe sono un viaggio musicale ispirato alle città e non coincidono con le loro mezzanotti reali. One World usa il countdown di Milano. Tre piste: Main floor Urban Hits / Reggaeton / Commercial · 2nd floor Latin Urban · 3rd floor Techno &amp; Electronic.',
     fmtLabel: '02 / UNA NOTTE, TUTTO IL MONDO', fmtH2: 'La distanza<br>è solo una<br><em>questione<br>di tempo.</em>', fmtLead: 'Un solo dancefloor.<br>Più mondi da attraversare.',
     fmtP1: 'A Capodanno il mondo non festeggia tutto insieme. Noi lo portiamo nella stessa notte. All’Alcatraz, ogni ora apre un nuovo capitolo: una città, una nuova energia, un altro genere musicale.',
@@ -49,7 +49,7 @@ const T = {
     doorsLabel: 'THE NIGHT AT A GLANCE', date: '31 DECEMBER 2026', doorsOpen: 'Doors open', dinner: 'Dinner', dinnerNote: 'Buffet dinner', club: 'Nightclub', clubNote: 'The party starts, three floors',
     photo1: 'Friends celebrating on the dancefloor under flashes and purple lights', photo2: 'Backlit dancefloor under a disco ball and purple and green light beams',
     cdH2: 'The world changes year.<br><em>We change the rules.</em>', cdHint: 'Pick a stop ↓<br>See how long until midnight.',
-    sub: 'Every hour.<br><span class="music-green">A different sound,</span> a different world.', stopsAria: 'Select a stop', timerAria: 'Time left until New Year in the selected city',
+    sub: 'Every hour.<br><span class="music-green">A different sound,</span><br>a different world.', midnightIn: 'Midnight in', onFloor: 'On the floor at', onFloorNote: 'Italian time', menuLabel: 'The buffet menu', prev: 'Previous course', next: 'Next course', menuHint: 'Swipe the menu →', stopsAria: 'Select a stop', timerAria: 'Time left until New Year in the selected city',
     units: ['DAYS', 'HOURS', 'MINUTES', 'SECONDS'], progFine: 'Stop times are Italian time (Milan). The stops are a musical journey inspired by the cities and do not match their real midnights. One World uses the Milan countdown. Three floors: Main floor Urban Hits / Reggaeton / Commercial · 2nd floor Latin Urban · 3rd floor Techno &amp; Electronic.',
     fmtLabel: '02 / ONE NIGHT, THE WHOLE WORLD', fmtH2: 'Distance<br>is only a<br><em>matter<br>of time.</em>', fmtLead: 'One dancefloor.<br>Many worlds to cross.',
     fmtP1: 'On New Year’s Eve the world doesn’t celebrate all at once. We bring it into the same night. At Alcatraz every hour opens a new chapter: a city, a new energy, a different music genre.',
@@ -115,22 +115,26 @@ function index(s) {
 
 <section class="early-manifesto" aria-label="Every second matters"><p class="eyebrow">ONE NIGHT. ONE WORLD.</p><h2>EVERY SECOND <em>MATTERS.</em></h2></section>
 
-<section class="count-section" id="countdown"><div class="section-label"><span>01 / WORLD COUNTDOWN</span><span class="live"><i class="dot"></i> LIVE</span></div><div class="count-top"><h2>${s.cdH2}</h2><p>${s.cdHint}</p></div>
+<section class="count-section" id="countdown"><div class="section-label"><span>01 / WORLD COUNTDOWN</span><span class="live"><i class="dot"></i> LIVE</span></div><div class="count-top"><h2>${s.cdH2}</h2><p class="console-sub">${s.sub}</p></div>
 <div class="console">
-<div class="console-list"><h3 class="console-sub">${s.sub}</h3><div id="stops" role="group" aria-label="${s.stopsAria}"></div></div>
-<div class="console-screen"><div class="count-display"><div class="city-info"><span id="zone"></span><h3 id="cityName"></h3><p id="localTime"></p></div><div class="digits" role="timer" aria-label="${s.timerAria}"><div><b id="days">00</b><span>${s.units[0]}</span></div><i>:</i><div><b id="hours">00</b><span>${s.units[1]}</span></div><i>:</i><div><b id="minutes">00</b><span>${s.units[2]}</span></div><i>:</i><div><b id="seconds">00</b><span>${s.units[3]}</span></div></div></div>
-<div class="now-playing" aria-live="polite" aria-atomic="true"><time id="chapter-time">00:00</time><div><span class="chapter" id="chapter-title">GOLD EXPLOSION</span><p id="chapter-music">Midnight Celebration / Party Anthems</p></div></div>
-<p class="fine" id="midnight"></p></div>
+<div id="stops" role="group" aria-label="${s.stopsAria}"></div>
+<div class="console-body">
+<div class="cb-count"><p class="cb-label">${s.midnightIn} <b id="cityName">MILANO</b></p><div class="digits" role="timer" aria-label="${s.timerAria}"><div><b id="days">00</b><span>${s.units[0]}</span></div><i>:</i><div><b id="hours">00</b><span>${s.units[1]}</span></div><i>:</i><div><b id="minutes">00</b><span>${s.units[2]}</span></div><i>:</i><div><b id="seconds">00</b><span>${s.units[3]}</span></div></div><p class="cb-meta"><span id="localTime"></span><span id="zone"></span></p></div>
+<div class="cb-now" aria-live="polite" aria-atomic="true"><p class="cb-label">${s.onFloor} <small>(${s.onFloorNote})</small></p><time id="chapter-time">00:00</time><span class="chapter" id="chapter-title">GOLD EXPLOSION</span><p id="chapter-music">Midnight Celebration / Party Anthems</p></div>
+</div>
 </div>
 <noscript><p>${stopsNoscript}</p></noscript>
-<p class="fine prog-fine">${s.progFine}</p></section>
+<p class="fine prog-fine"><span id="midnight"></span> ${s.progFine}</p></section>
 
 <section class="format" id="format"><div class="section-label"><span>${s.fmtLabel}</span></div><div class="format-grid"><h2>${s.fmtH2}</h2><div class="story"><span class="sticker">ONE NIGHT.<br>ONE WORLD. ↗</span><p class="lead">${s.fmtLead}</p><p>${s.fmtP1}</p><p>${s.fmtP2}</p><a class="text-link" href="#cenone">${s.fmtLink}</a></div></div></section>
 
 <section class="cenone" id="cenone" aria-labelledby="cenone-title"><div class="section-label"><span>${s.cenLabel}</span><span>${s.cenHours}</span></div>
-<div class="cenone-head"><figure class="cenone-cover"><img src="assets/cenone/cover.jpg" width="960" height="1200" alt="${s.cenCoverAlt}" loading="lazy" decoding="async"></figure>
-<div><h2 id="cenone-title">${s.cenH2}</h2><p class="lead">${s.cenLead}</p><p class="note">${s.cenNote}</p><div class="actions"><button class="primary" data-action="biglietti">${s.cenCta}</button><button data-action="info">${s.info}</button></div></div></div>
-<div class="menu-grid">
+<div class="cenone-head">
+<div class="cenone-text"><h2 id="cenone-title">${s.cenH2}</h2><p class="lead">${s.cenLead}</p><p class="note">${s.cenNote}</p><div class="actions"><button class="primary" data-action="biglietti">${s.cenCta}</button><button data-action="info">${s.info}</button></div></div>
+<figure class="cenone-cover"><div class="cover-frame"><img src="assets/cenone/cover.jpg" width="960" height="1200" alt="${s.cenCoverAlt}" loading="lazy" decoding="async"></div><span class="sticker cover-sticker">${s.cenHours}</span></figure>
+</div>
+<div class="menu-head"><h3 class="menu-title">${s.menuLabel}</h3><div class="menu-nav"><span class="menu-count" aria-hidden="true"><b>01</b> / 0${s.dishes.length}</span><button class="menu-prev" type="button" aria-label="${s.prev}" disabled>←</button><button class="menu-next" type="button" aria-label="${s.next}">→</button></div></div>
+<div class="menu-track" tabindex="0" role="region" aria-label="${s.menuLabel}">
 ${s.dishes.map(dish).join('\n')}
 </div>
 <p class="fine">${s.cenFine}</p></section>

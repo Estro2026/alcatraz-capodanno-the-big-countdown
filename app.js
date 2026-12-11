@@ -40,9 +40,9 @@ function update(now = new Date()) {
   setTubes('minutes', Math.floor(diff / 60) % 60);
   setTubes('seconds', diff % 60);
   const oneWorld = selected === 5;
-  $('cityName').textContent = oneWorld ? 'ONE WORLD' : c.name.toUpperCase();
-  $('zone').textContent = oneWorld ? (EN ? 'Milan countdown' : 'Countdown di Milano') : c.zone + ' / UTC' + (c.offset >= 0 ? '+' : '') + c.offset;
-  $('localTime').textContent = (EN ? 'LOCAL TIME ' : 'ORA LOCALE ') + new Intl.DateTimeFormat(LOCALE, {timeZone: c.zone, hour: '2-digit', minute: '2-digit', second: '2-digit'}).format(now);
+  $('cityName').textContent = c.name.toUpperCase();
+  $('zone').textContent = oneWorld ? (EN ? 'One World = Milan countdown' : 'One World = countdown di Milano') : 'UTC' + (c.offset >= 0 ? '+' : '') + c.offset;
+  $('localTime').textContent = (EN ? 'Local time ' : 'Ora locale ') + new Intl.DateTimeFormat(LOCALE, {timeZone: c.zone, hour: '2-digit', minute: '2-digit', second: '2-digit'}).format(now);
   if (diff === 0 && !celebrated && st[4] === 0) { celebrated = true; confetti(); }
   $('midnight').textContent = diff > 0
     ? (EN ? 'Countdown to midnight on 1 January 2027 in ' : 'Countdown alla mezzanotte del 1 gennaio 2027 a ') + c.name + '.'
@@ -72,19 +72,28 @@ select(0);
 setInterval(() => update(), 1000);
 
 // CTA: biglietti → DICE; tavoli e info → finestra con i canali ufficiali.
+// Riga contatti come nel footer: "Info e tavoli: 380 753 2229 · WhatsApp".
+const INFO_ROW = {label: EN ? 'Info and tables: ' : 'Info e tavoli: ', links: [['380 753 2229', 'tel:+393807532229'], ['WhatsApp', 'https://wa.me/393807532229']]};
+const link = ([label, href]) => Object.assign(document.createElement('a'), {textContent: label, href, target: href.startsWith('http') ? '_blank' : '', rel: 'noopener'});
 const messages = EN ? {
-  tavoli: ['Your night, at your table.', 'Pick your table on DICE (after clicking “Buy” you will find the options) or write to us.', [['Tables and dinner on DICE ↗', DICE], ['Write to ' + MAIL, 'mailto:' + MAIL + '?subject=Table%2031%20December'], ['Call or WhatsApp: +39 380 753 2229', 'tel:+393807532229']]],
-  info: ['Let’s talk.', 'Dinner doors 19:30, nightclub doors 21:30. For information on tickets, tables and the night:', [['Write to ' + MAIL, 'mailto:' + MAIL], ['Office: +39 02 690 163 52', 'tel:+390269016352']]]
+  tavoli: ['Your night, at your table.', 'Pick your table on DICE (after clicking “Buy” you will find the options) or write to us.', [['Tables and dinner on DICE ↗', DICE], ['Write to ' + MAIL, 'mailto:' + MAIL + '?subject=Table%2031%20December'], INFO_ROW]],
+  info: ['Let’s talk.', 'Dinner doors 19:30, nightclub doors 21:30. For information on tickets, tables and the night:', [['Write to ' + MAIL, 'mailto:' + MAIL], INFO_ROW]]
 } : {
-  tavoli: ['La notte, al tuo tavolo.', 'Scegli il tavolo su DICE (dopo il click su «Compra» trovi le opzioni) oppure scrivici.', [['Tavoli e cena su DICE ↗', DICE], ['Scrivi a ' + MAIL, 'mailto:' + MAIL + '?subject=Tavolo%2031%20dicembre'], ['Chiama o scrivi su WhatsApp: 380 753 2229', 'tel:+393807532229']]],
-  info: ['Parliamone.', 'Porte cena 19:30, porte discoteca 21:30. Per informazioni su biglietti, tavoli e serata:', [['Scrivi a ' + MAIL, 'mailto:' + MAIL], ['Segreteria: 02 690 163 52', 'tel:+390269016352']]]
+  tavoli: ['La notte, al tuo tavolo.', 'Scegli il tavolo su DICE (dopo il click su «Compra» trovi le opzioni) oppure scrivici.', [['Tavoli e cena su DICE ↗', DICE], ['Scrivi a ' + MAIL, 'mailto:' + MAIL + '?subject=Tavolo%2031%20dicembre'], INFO_ROW]],
+  info: ['Parliamone.', 'Porte cena 19:30, porte discoteca 21:30. Per informazioni su biglietti, tavoli e serata:', [['Scrivi a ' + MAIL, 'mailto:' + MAIL], INFO_ROW]]
 };
 document.querySelectorAll('[data-action]').forEach(b => b.onclick = () => {
   if (b.dataset.action === 'biglietti') { window.open(DICE, '_blank', 'noopener'); return; }
   const m = messages[b.dataset.action];
   $('modalTitle').textContent = m[0];
   $('modalCopy').textContent = m[1];
-  $('modalLinks').replaceChildren(...m[2].map(([label, href]) => Object.assign(document.createElement('a'), {textContent: label, href, target: href.startsWith('http') ? '_blank' : '', rel: 'noopener'})));
+  $('modalLinks').replaceChildren(...m[2].map(item => {
+    if (Array.isArray(item)) return link(item);
+    const row = document.createElement('p');
+    row.append(item.label);
+    item.links.forEach((l, k) => { if (k) row.append(' · '); row.append(link(l)); });
+    return row;
+  }));
   $('modal').showModal();
 });
 document.querySelectorAll('.close,.close-bottom').forEach(b => b.onclick = () => $('modal').close());
@@ -110,15 +119,38 @@ function confetti() {
 }
 if (location.hash === '#festa') setTimeout(confetti, 600);
 
+// Carosello del menu: frecce, contatore, trascinamento con il mouse (lo swipe touch è nativo).
+const track = document.querySelector('.menu-track');
+if (track) {
+  const cards = [...track.children], prev = document.querySelector('.menu-prev'), next = document.querySelector('.menu-next'), count = document.querySelector('.menu-count b');
+  const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+  const sync = () => {
+    const i = Math.round(track.scrollLeft / step());
+    count.textContent = String(Math.min(i + 1, cards.length)).padStart(2, '0');
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  };
+  const go = dir => track.scrollBy({left: dir * step(), behavior: reduceMotion ? 'auto' : 'smooth'});
+  prev.onclick = () => go(-1);
+  next.onclick = () => go(1);
+  track.addEventListener('scroll', () => requestAnimationFrame(sync), {passive: true});
+  window.addEventListener('resize', sync);
+  let down = null;
+  track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = {x: e.clientX, left: track.scrollLeft, moved: false}; track.classList.add('dragging'); });
+  window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 4) down.moved = true; track.scrollLeft = down.left - dx; });
+  window.addEventListener('pointerup', () => { if (!down) return; track.classList.remove('dragging'); down = null; });
+  sync();
+}
+
 // Effetti: comparsa a cascata di orari e card, luce che segue il puntatore. Disattivati con prefers-reduced-motion.
 if (!reduceMotion) {
-  const targets = document.querySelectorAll('.door, .dish, .cenone-cover, .console');
+  const targets = document.querySelectorAll('.door, .menu-track, .cenone-cover, .console');
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('js-reveal');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .15});
     targets.forEach(el => io.observe(el));
   }
-  document.querySelectorAll('.dish, .door').forEach(el => el.addEventListener('pointermove', e => {
+  document.querySelectorAll('.dish').forEach(el => el.addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect();
     el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
     el.style.setProperty('--my', (e.clientY - r.top) + 'px');
