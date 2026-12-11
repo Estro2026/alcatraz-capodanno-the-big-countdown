@@ -1,0 +1,10 @@
+.DS_Store
+._*
+dist/
+release/
+original-local.html
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
