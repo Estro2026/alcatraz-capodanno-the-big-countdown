@@ -207,3 +207,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media(max-width:700px){.hero>.eyebrow,.final-section .eyebrow{font-size:11px;letter-spacing:1px}}
 @media(max-width:380px){header nav button.small{white-space:nowrap;padding:10px 12px;font-size:14px}}
+
+/* La NixieFilament non ha la «È»: accento grave disegnato in neon sopra la E */
+.gr{position:relative;display:inline-block}
+.gr::before{content:'';position:absolute;left:.2em;top:.04em;width:.26em;height:.045em;border-radius:1em;background:#f1c4ff;transform:rotate(32deg);transform-origin:center;box-shadow:0 0 2px #f8dcff,0 0 7px #d333ff,0 0 14px #af00ef99}

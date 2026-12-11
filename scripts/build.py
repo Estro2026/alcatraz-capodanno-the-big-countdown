@@ -6,7 +6,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'dist'
-PUBLIC = ['index.html', 'privacy.html', 'en.html', 'privacy-en.html', 'styles.css', 'capodanno.css', 'app.js', 'config.js']
+PUBLIC = ['index.html', 'privacy.html', 'en.html', 'privacy-en.html', 'styles.css', 'capodanno.css', 'app.js', 'config.js', 'favicon.ico']
 
 def build():
     # Refuse a non-empty output: never ship stale or unintended files.

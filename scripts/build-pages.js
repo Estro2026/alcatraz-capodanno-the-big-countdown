@@ -19,7 +19,7 @@ const T = {
     cdH2: 'Il mondo cambia anno.<br><em>Noi cambiamo le regole.</em>', cdHint: 'Seleziona una tappa ↓<br>Scopri quanto manca alla mezzanotte.',
     sub: 'Ogni ora.<br><span class="music-green">Un’altra musica,</span><br>un altro mondo.', midnightIn: 'Mezzanotte a', onFloor: 'In pista alle', onFloorNote: 'ora italiana', menuLabel: 'Il menu a buffet', prev: 'Portata precedente', next: 'Portata successiva', menuHint: 'Scorri il menu →', stopsAria: 'Seleziona una tappa', timerAria: 'Tempo rimanente al Capodanno della città selezionata',
     units: ['GIORNI', 'ORE', 'MINUTI', 'SECONDI'], progFine: 'Gli orari delle tappe sono italiani (Milano). Le tappe sono un viaggio musicale ispirato alle città e non coincidono con le loro mezzanotti reali. One World usa il countdown di Milano. Tre piste: Main floor Urban Hits / Reggaeton / Commercial · 2nd floor Latin Urban · 3rd floor Techno &amp; Electronic.',
-    fmtLabel: '02 / UNA NOTTE, TUTTO IL MONDO', fmtH2: 'La distanza<br>è solo una<br><em>questione<br>di tempo.</em>', fmtLead: 'Un solo dancefloor.<br>Più mondi da attraversare.',
+    fmtLabel: '02 / UNA NOTTE, TUTTO IL MONDO', fmtH2: 'La distanza<br><span class="gr"><span aria-hidden="true">E</span><span class="sr">È</span></span> solo una<br><em>questione<br>di tempo.</em>', fmtLead: 'Un solo dancefloor.<br>Più mondi da attraversare.',
     fmtP1: 'A Capodanno il mondo non festeggia tutto insieme. Noi lo portiamo nella stessa notte. All’Alcatraz, ogni ora apre un nuovo capitolo: una città, una nuova energia, un altro genere musicale.',
     fmtP2: 'Da Milano a Tokyo, da Mexico City a New York, fino al carnevale di Rio. Un viaggio che annulla le distanze e ci ritrova nello stesso posto: sotto la cassa, dentro il countdown.', fmtLink: 'Prima si cena ↓',
     cenLabel: '03 / IL CENONE', cenHours: 'PORTE 19:30', cenCoverAlt: 'Un tavolo di amici brinda con calici di bollicine davanti a un tagliere di salumi e focaccia',
@@ -93,8 +93,9 @@ function index(s) {
   <meta property="og:title" content="${s.title}">
   <meta property="og:description" content="${s.ogDesc}">
   <meta property="og:locale" content="${s.locale}">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=6">
+  <link rel="stylesheet" href="capodanno.css?v=7">
   <script src="config.js" defer></script>
   <script src="app.js?v=15" defer></script>
 </head>
@@ -193,8 +194,9 @@ function privacy(p) {
   <title>${p.title}</title>
   <meta name="description" content="${p.desc}">
   <meta name="robots" content="index,follow">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=6">
+  <link rel="stylesheet" href="capodanno.css?v=7">
 </head>
 <body>
   <header><a class="brand" href="${p.home}">THE BIG COUNTDOWN<span>ALCATRAZ / MILANO</span></a><nav><a href="${p.home}">${p.back}</a></nav></header>
