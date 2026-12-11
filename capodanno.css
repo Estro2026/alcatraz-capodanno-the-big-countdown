@@ -158,3 +158,52 @@ a.door:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
 .door-go{display:inline-block;margin-top:16px;padding-bottom:3px;border-bottom:1px solid currentColor;font:11px monospace;letter-spacing:2px;text-transform:uppercase;color:#d974ff}
 .door-club .door-go{color:var(--green)}
 @media(max-width:700px){.door-go{font-size:9px;letter-spacing:1px;margin-top:12px}}
+
+/* ============ Responsive / mobile ============ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.mobile-cta{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+/* Target touch ≥ 44px */
+.lang-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 8px}
+.menu-nav button{min-width:48px;min-height:46px}
+.text-link{display:inline-block;padding:10px 0}
+@media(hover:none){a.door:hover,.dish:hover{transform:none}.dish::before{display:none}}
+@media(max-width:1024px){header nav>a:not(.lang-switch a){padding:12px 4px}}
+@media(max-width:700px){
+ /* leggibilità: niente testo sotto 10-11px */
+ .section-label{font-size:11px;letter-spacing:1.5px;gap:12px}
+ .eyebrow{font-size:11px}
+ .door-label{font-size:11px;letter-spacing:1.5px}
+ .door-go{font-size:11px;letter-spacing:1px;line-height:1.5;padding:8px 0 3px}
+ .door time{font-size:clamp(38px,11vw,64px);letter-spacing:0}
+ .door h3{font-size:20px;letter-spacing:1px}
+ #stops .stop-genre{font-size:10px;letter-spacing:.5px}
+ .cb-count .digits>div>span,.digits>div>span{font-size:9px;letter-spacing:1px}
+ .cb-meta,.cb-label{font-size:11px}
+ .cb-label small{font-size:11px}
+ .fine{font-size:12px;line-height:1.7}
+ .f-title{font-size:11px}
+ .f-bottom{font-size:11px;flex-direction:column;gap:6px}
+ .site-footer{font-size:13px}
+ .site-footer nav a{padding:7px 0}
+ .site-footer address a{display:inline-block;padding:5px 0}
+ .cover-sticker{left:8px;bottom:18px;font-size:18px}
+ .cenone .actions button{flex:1 1 220px}
+ .menu-head{align-items:center}
+}
+@media(max-width:380px){
+ header .brand span{display:none}
+ .lang-switch{margin:0}
+ .lang-switch a{min-width:34px;padding:0 4px}
+ .console-body .cb-count,.console-body .cb-now{padding:16px 10px}
+ .cb-count .digits{gap:5px}
+ .cb-count .digits>div{padding-left:2px;padding-right:2px}
+ .cb-now{column-gap:12px}
+ .cb-now time{font-size:38px}
+ #stops .stop{padding:10px 8px}
+ #stops .stop time{font-size:20px}
+ #stops .stop-city{font-size:14px}
+ .doors-grid{gap:8px}
+ .door{padding:18px 6px 16px}
+}
+@media(max-width:700px){.hero>.eyebrow,.final-section .eyebrow{font-size:11px;letter-spacing:1px}}
+@media(max-width:380px){header nav button.small{white-space:nowrap;padding:10px 12px;font-size:14px}}

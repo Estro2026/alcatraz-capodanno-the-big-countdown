@@ -94,7 +94,7 @@ function index(s) {
   <meta property="og:description" content="${s.ogDesc}">
   <meta property="og:locale" content="${s.locale}">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=5">
+  <link rel="stylesheet" href="capodanno.css?v=6">
   <script src="config.js" defer></script>
   <script src="app.js?v=15" defer></script>
 </head>
@@ -194,7 +194,7 @@ function privacy(p) {
   <meta name="description" content="${p.desc}">
   <meta name="robots" content="index,follow">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=5">
+  <link rel="stylesheet" href="capodanno.css?v=6">
 </head>
 <body>
   <header><a class="brand" href="${p.home}">THE BIG COUNTDOWN<span>ALCATRAZ / MILANO</span></a><nav><a href="${p.home}">${p.back}</a></nav></header>
