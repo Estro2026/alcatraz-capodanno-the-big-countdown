@@ -118,3 +118,8 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 }
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:100;padding:10px 14px;background:var(--green);color:#111;font:700 13px Arial,sans-serif}
 .skip-link:focus{left:8px}
+
+/* Footer: "Legale" in colonna, allineata alle altre (il nav della live è flex) */
+.site-footer nav{display:block;padding:0;gap:0}
+.site-footer nav a{display:block;margin:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:none}
+.site-footer nav a+a{margin-top:0}
