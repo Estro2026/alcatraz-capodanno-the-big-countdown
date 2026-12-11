@@ -14,7 +14,7 @@ const T = {
     locale: 'it_IT', nav: ['Countdown e musica', 'Il cenone'], tickets: 'Biglietti ↗', langLabel: 'Lingua',
     heroAlt: 'Pannello metallico con valvole viola, orologi verdi e logo Alcatraz',
     buy: 'Acquista biglietto ↗', table: 'Prenota un tavolo ↗', info: 'Richiedi informazioni ↗',
-    doorsLabel: 'ORARI DELLA SERATA', date: '31 DICEMBRE 2026', doorsOpen: 'Apertura porte', dinner: 'Cena', dinnerNote: 'Cenone a buffet', club: 'Discoteca', clubNote: 'Si apre la festa, tre piste',
+    doorsLabel: 'ORARI DELLA SERATA', date: '31 DICEMBRE 2026', doorsOpen: 'Apertura porte', dinner: 'Cena', dinnerNote: 'Cenone a buffet', club: 'Discoteca', clubNote: 'Si apre la festa, tre piste', goDinner: 'Scopri il cenone ↓', goClub: 'Scopri countdown e musica ↓',
     photo1: 'Atmosfera di festa tra amici, flash e luci viola sul dancefloor', photo2: 'Dancefloor in controluce sotto una disco ball e fasci luminosi viola e verdi',
     cdH2: 'Il mondo cambia anno.<br><em>Noi cambiamo le regole.</em>', cdHint: 'Seleziona una tappa ↓<br>Scopri quanto manca alla mezzanotte.',
     sub: 'Ogni ora.<br><span class="music-green">Un’altra musica,</span><br>un altro mondo.', midnightIn: 'Mezzanotte a', onFloor: 'In pista alle', onFloorNote: 'ora italiana', menuLabel: 'Il menu a buffet', prev: 'Portata precedente', next: 'Portata successiva', menuHint: 'Scorri il menu →', stopsAria: 'Seleziona una tappa', timerAria: 'Tempo rimanente al Capodanno della città selezionata',
@@ -46,7 +46,7 @@ const T = {
     locale: 'en_GB', nav: ['Countdown & music', 'Dinner'], tickets: 'Tickets ↗', langLabel: 'Language',
     heroAlt: 'Metal panel with purple valves, green clocks and the Alcatraz logo',
     buy: 'Buy tickets ↗', table: 'Book a table ↗', info: 'Ask for info ↗',
-    doorsLabel: 'THE NIGHT AT A GLANCE', date: '31 DECEMBER 2026', doorsOpen: 'Doors open', dinner: 'Dinner', dinnerNote: 'Buffet dinner', club: 'Nightclub', clubNote: 'The party starts, three floors',
+    doorsLabel: 'THE NIGHT AT A GLANCE', date: '31 DECEMBER 2026', doorsOpen: 'Doors open', dinner: 'Dinner', dinnerNote: 'Buffet dinner', club: 'Nightclub', clubNote: 'The party starts, three floors', goDinner: 'See the dinner ↓', goClub: 'See countdown & music ↓',
     photo1: 'Friends celebrating on the dancefloor under flashes and purple lights', photo2: 'Backlit dancefloor under a disco ball and purple and green light beams',
     cdH2: 'The world changes year.<br><em>We change the rules.</em>', cdHint: 'Pick a stop ↓<br>See how long until midnight.',
     sub: 'Every hour.<br><span class="music-green">A different sound,</span><br>a different world.', midnightIn: 'Midnight in', onFloor: 'On the floor at', onFloorNote: 'Italian time', menuLabel: 'The buffet menu', prev: 'Previous course', next: 'Next course', menuHint: 'Swipe the menu →', stopsAria: 'Select a stop', timerAria: 'Time left until New Year in the selected city',
@@ -94,7 +94,7 @@ function index(s) {
   <meta property="og:description" content="${s.ogDesc}">
   <meta property="og:locale" content="${s.locale}">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=4">
+  <link rel="stylesheet" href="capodanno.css?v=5">
   <script src="config.js" defer></script>
   <script src="app.js?v=14" defer></script>
 </head>
@@ -106,9 +106,9 @@ function index(s) {
 
 <section class="doors" id="orari" aria-labelledby="doors-title"><div class="section-label"><span>${s.doorsLabel}</span><span>${s.date}</span></div><h2 class="sr" id="doors-title">${s.doorsLabel}</h2>
 <div class="doors-grid">
-<article class="door"><span class="door-label">${s.doorsOpen}</span><time datetime="19:30">19:30</time><h3>${s.dinner}</h3><p>${s.dinnerNote}</p></article>
+<a class="door" href="#cenone"><span class="door-label">${s.doorsOpen}</span><time datetime="19:30">19:30</time><h3>${s.dinner}</h3><p>${s.dinnerNote}</p><span class="door-go">${s.goDinner}</span></a>
 <div class="door-link" aria-hidden="true"><i></i><span>→</span><i></i></div>
-<article class="door door-club"><span class="door-label">${s.doorsOpen}</span><time datetime="21:30">21:30</time><h3>${s.club}</h3><p>${s.clubNote}</p></article>
+<a class="door door-club" href="#countdown"><span class="door-label">${s.doorsOpen}</span><time datetime="21:30">21:30</time><h3>${s.club}</h3><p>${s.clubNote}</p><span class="door-go">${s.goClub}</span></a>
 </div></section>
 
 <section class="party-opening" aria-label="Party"><figure class="party-photo"><div class="photo-grid"><img src="assets/219e568456.jpg" alt="${s.photo1}" loading="eager"><img src="assets/1db69443be.jpg" alt="${s.photo2}" loading="eager"></div><figcaption>ONE NIGHT. ONE WORLD. </figcaption></figure></section>
@@ -194,7 +194,7 @@ function privacy(p) {
   <meta name="description" content="${p.desc}">
   <meta name="robots" content="index,follow">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=4">
+  <link rel="stylesheet" href="capodanno.css?v=5">
 </head>
 <body>
   <header><a class="brand" href="${p.home}">THE BIG COUNTDOWN<span>ALCATRAZ / MILANO</span></a><nav><a href="${p.home}">${p.back}</a></nav></header>
