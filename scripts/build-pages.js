@@ -95,7 +95,7 @@ function index(s) {
   <meta property="og:locale" content="${s.locale}">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=7">
+  <link rel="stylesheet" href="capodanno.css?v=8">
   <script src="config.js" defer></script>
   <script src="app.js?v=15" defer></script>
 </head>
@@ -107,12 +107,12 @@ function index(s) {
 
 <section class="doors" id="orari" aria-labelledby="doors-title"><div class="section-label"><span>${s.doorsLabel}</span><span>${s.date}</span></div><h2 class="sr" id="doors-title">${s.doorsLabel}</h2>
 <div class="doors-grid">
-<a class="door" href="#cenone"><span class="door-label">${s.doorsOpen}</span><time datetime="19:30">19:30</time><h3>${s.dinner}</h3><p>${s.dinnerNote}</p><span class="door-go">${s.goDinner}</span></a>
+<a class="door" href="#cenone"><time datetime="19:30">19:30</time><h3>${s.dinner}</h3><p>${s.dinnerNote}</p><span class="door-go">${s.goDinner}</span></a>
 <div class="door-link" aria-hidden="true"><i></i><span>→</span><i></i></div>
-<a class="door door-club" href="#countdown"><span class="door-label">${s.doorsOpen}</span><time datetime="21:30">21:30</time><h3>${s.club}</h3><p>${s.clubNote}</p><span class="door-go">${s.goClub}</span></a>
+<a class="door door-club" href="#countdown"><time datetime="21:30">21:30</time><h3>${s.club}</h3><p>${s.clubNote}</p><span class="door-go">${s.goClub}</span></a>
 </div></section>
 
-<section class="party-opening" aria-label="Party"><figure class="party-photo"><div class="photo-grid"><img src="assets/219e568456.jpg" alt="${s.photo1}" loading="eager"><img src="assets/1db69443be.jpg" alt="${s.photo2}" loading="eager"></div><figcaption>ONE NIGHT. ONE WORLD. </figcaption></figure></section>
+<section class="party-opening" aria-label="Party"><figure class="party-photo"><div class="photo-grid"><img src="assets/1db69443be.jpg" alt="${s.photo2}" loading="eager"></div><figcaption>ONE NIGHT. ONE WORLD. </figcaption></figure></section>
 
 <section class="early-manifesto" aria-label="Every second matters"><p class="eyebrow">ONE NIGHT. ONE WORLD.</p><h2>EVERY SECOND <em>MATTERS.</em></h2></section>
 
@@ -196,7 +196,7 @@ function privacy(p) {
   <meta name="robots" content="index,follow">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="capodanno.css?v=7">
+  <link rel="stylesheet" href="capodanno.css?v=8">
 </head>
 <body>
   <header><a class="brand" href="${p.home}">THE BIG COUNTDOWN<span>ALCATRAZ / MILANO</span></a><nav><a href="${p.home}">${p.back}</a></nav></header>
