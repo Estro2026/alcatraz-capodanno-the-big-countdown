@@ -97,7 +97,7 @@ function index(s) {
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="capodanno.css?v=8">
   <script src="config.js?v=2" defer></script>
-  <script src="app.js?v=16" defer></script>
+  <script src="app.js?v=17" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#countdown">${s.skip}</a>

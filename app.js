@@ -71,7 +71,7 @@ stops.forEach((st, i) => {
 select(0);
 setInterval(() => update(), 1000);
 
-// CTA: biglietti → DICE; tavoli e info → finestra con i canali ufficiali.
+// CTA: biglietti e tavoli → DICE (nuova scheda); info → finestra con i canali ufficiali.
 // Riga contatti come nel footer: "Info e tavoli: 380 753 2229 · WhatsApp".
 const INFO_ROW = {label: EN ? 'Info and tables: ' : 'Info e tavoli: ', links: [['380 753 2229', 'tel:+393807532229'], ['WhatsApp', 'https://api.whatsapp.com/send/?phone=393807532229&text&type=phone_number&app_absent=0']]};
 const link = ([label, href]) => Object.assign(document.createElement('a'), {textContent: label, href, target: href.startsWith('http') ? '_blank' : '', rel: 'noopener'});
@@ -83,7 +83,7 @@ const messages = EN ? {
   info: ['Parliamone.', 'Porte cena 19:30, porte discoteca 21:30. Per informazioni su biglietti, tavoli e serata:', [['Scrivi a ' + MAIL, 'mailto:' + MAIL], INFO_ROW]]
 };
 document.querySelectorAll('[data-action]').forEach(b => b.onclick = () => {
-  if (b.dataset.action === 'biglietti') { window.open(DICE, '_blank', 'noopener'); return; }
+  if (b.dataset.action === 'biglietti' || b.dataset.action === 'tavoli') { window.open(DICE, '_blank', 'noopener'); return; }
   const m = messages[b.dataset.action];
   $('modalTitle').textContent = m[0];
   $('modalCopy').textContent = m[1];
