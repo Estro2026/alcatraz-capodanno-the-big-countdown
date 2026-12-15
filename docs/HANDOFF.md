@@ -29,7 +29,7 @@ Aprire http://127.0.0.1:8765/ (IT) e /en.html. Pubblicazione: caricare il conten
 Dopo modifiche a CSS/JS incrementare i parametri `?v=` in `scripts/build-pages.js` (cache busting) e rigenerare.
 
 ## 3. Link e integrazioni (tutti verificati HTTP 200)
-- **Biglietti / tavoli / cena**: `https://link.dice.fm/meta31dicembre` (link tracciato delle adv; DICE mostra le opzioni al click su «Compra»). Definito in `config.js` e riportato nei pulsanti (`data-action="biglietti"` apre in nuova scheda, `noopener`).
+- **Biglietti / tavoli / cena**: `https://link.dice.fm/web31dicembre` (link DICE per prenotazioni; DICE mostra le opzioni al click su «Compra»). Definito in `config.js` e riportato nei pulsanti (`data-action="biglietti"` apre in nuova scheda, `noopener`).
 - **Tavoli**: mail `discoteca@alcatrazmilano.it`, tel. 380 753 2229, WhatsApp `https://api.whatsapp.com/send/?phone=393807532229&text&type=phone_number&app_absent=0` (stesso link nel footer e nelle finestre CTA).
 - **Segreteria**: `info@alcatrazmilano.it`, 02 690 163 52.
 - Esterni nel footer/privacy: alcatrazmilano.it, /cookie-policy/, /regolamento/, /privacy-policy/, garanteprivacy.it.

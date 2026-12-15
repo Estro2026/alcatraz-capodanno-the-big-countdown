@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const DICE = window.EVENT_CONFIG?.ticketUrl || 'https://link.dice.fm/meta31dicembre';
+const DICE = window.EVENT_CONFIG?.ticketUrl || 'https://link.dice.fm/web31dicembre';
 const MAIL = 'discoteca@alcatrazmilano.it';
 
 function setTubes(id, value) {

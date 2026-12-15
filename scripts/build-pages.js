@@ -2,7 +2,7 @@
 // Uso: node scripts/build-pages.js   (nessuna dipendenza)
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const DICE = 'https://link.dice.fm/meta31dicembre';
+const DICE = 'https://link.dice.fm/web31dicembre';
 const MAIL = 'discoteca@alcatrazmilano.it';
 
 const T = {
@@ -96,8 +96,8 @@ function index(s) {
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="capodanno.css?v=8">
-  <script src="config.js" defer></script>
-  <script src="app.js?v=15" defer></script>
+  <script src="config.js?v=2" defer></script>
+  <script src="app.js?v=16" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#countdown">${s.skip}</a>
